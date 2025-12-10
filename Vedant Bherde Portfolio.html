@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedant Bherde - Automotive Engineering & Robotics</title>
+    <style>
+        :root {
+            --color-primary: #208090;
+            --color-primary-light: #2da6b8;
+            --color-dark: #1a1a1a;
+            --color-light: #f8f9fa;
+            --color-text: #333;
+            --color-text-light: #666;
+            --color-accent: #ff6b35;
+            --color-border: #e0e0e0;
+            --color-success: #2ecc71;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--color-primary);
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--color-accent);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: var(--color-light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .stat-card .label {
+            color: var(--color-text-light);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Education Section */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--color-primary);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: var(--color-border);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-item h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--color-primary);
+        }
+
+        .timeline-item .date {
+            color: var(--color-text-light);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .timeline-item .location {
+            color: var(--color-text-light);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .timeline-item p {
+            color: var(--color-text-light);
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Experience Section */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .experience-card {
+            background: var(--color-light);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .experience-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .experience-card .position {
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 5px;
+        }
+
+        .experience-card .date-range {
+            color: var(--color-text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience-card li {
+            color: var(--color-text-light);
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .experience-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-success);
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: var(--color-light);
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid var(--color-primary);
+        }
+
+        .skill-category h3 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: white;
+            color: var(--color-primary);
+            padding: 8px 15px;
+            margin: 5px 5px 5px 0;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--color-primary);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: white;
+            padding: 20px;
+        }
+
+        .project-header h3 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .project-header .date {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content p {
+            color: var(--color-text-light);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tag {
+            background: var(--color-light);
+            color: var(--color-primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Publications */
+        .publication-item {
+            background: var(--color-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-accent);
+        }
+
+        .publication-item h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .publication-item .authors {
+            color: var(--color-text-light);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .publication-item .journal {
+            color: var(--color-text-light);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .read-more-btn:hover {
+            background-color: var(--color-primary-light);
+            transform: translateX(3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            section h2 {
+                font-size: 28px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">VB</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vedant Bherde</h1>
+            <p class="hero-subtitle">Automotive Engineer | Robotics Developer | Operations Specialist</p>
+            <p class="hero-description">
+                Master's student at Technische Hochschule Ingolstadt with expertise in vehicle dynamics, 
+                signal processing, and innovative engineering solutions. Passionate about IoT, autonomous systems, 
+                and sustainable transportation technologies.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#projects" class="btn btn-secondary">View My Work</a>
+            </div>
+            <div class="contact-info" id="contact">
+                <a href="mailto:vedantbherde.germany@gmail.com">📧 vedantbherde.germany@gmail.com</a>
+                <a href="tel:+4915563886784">📱 +49 156 38867 84</a>
+                <a href="https://linkedin.com/in/vedant-bherde" target="_blank">🔗 LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Engineering Excellence & Innovation</h3>
+                <p>
+                    I'm a results-driven engineering professional with a strong foundation in electronics, 
+                    automotive systems, and operations management. Currently pursuing my Master's in International 
+                    Automotive Engineering at THI in Germany, I combine technical expertise with practical problem-solving skills.
+                </p>
+                <p>
+                    My journey spans from designing voice-controlled robotics systems and bladeless UAVs to optimizing 
+                    operational workflows and CRM solutions. I thrive at the intersection of hardware design, software 
+                    integration, and process optimization.
+                </p>
+                <p>
+                    Based in Ingolstadt, Germany, I'm actively seeking opportunities to contribute to automotive 
+                    innovation and emerging technologies in sustainable mobility.
+                </p>
+            </div>
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="number">1+</div>
+                    <div class="label">Years Technical Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">10+</div>
+                    <div class="label">Projects Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">2</div>
+                    <div class="label">Publications in Journals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">8+</div>
+                    <div class="label">Technical Skills</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>M.Eng in International Automotive Engineering</h3>
+                <div class="date">March 2025 – Present</div>
+                <div class="location">Technische Hochschule Ingolstadt (THI), Germany</div>
+                <p>Focus: Vehicle Dynamics, Powertrain Systems, Signal Processing, Sustainable Mobility</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>B.Eng in Electronics & Telecommunication Engineering</h3>
+                <div class="date">June 2020 – July 2024</div>
+                <div class="location">Vidyalankar Institute of Technology (Mumbai University), India</div>
+                <p>CGPI: 7.66/10 | Focus: Electronics Automation, Energy Systems, IoT Applications</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Higher Secondary Certificate (HSC)</h3>
+                <div class="date">2018 – 2019</div>
+                <div class="location">Bhavan's Junior College, Mumbai, India</div>
+                <p>Physics, Chemistry, Mathematics | Grade: 61.08%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <h3>ZiCloud Pvt. Ltd.</h3>
+                <div class="position">Associate Operations</div>
+                <div class="date-range">November 2024 – February 2025 | Mumbai, India</div>
+                <ul>
+                    <li>Automated manual workflows, increasing operational efficiency by 30%</li>
+                    <li>Developed customized CRM solutions (Zoho CRM, Monday.com, Wrike, Airtable)</li>
+                    <li>Achieved 90% success rate in resolving workflow challenges</li>
+                    <li>Enhanced company website and digital infrastructure, reducing turnaround time by 25%</li>
+                    <li>Improved client satisfaction by 15% through streamlined SaaS solutions</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Falcon Control System & Home Automation</h3>
+                <div class="position">Intern – Product Developer</div>
+                <div class="date-range">March 2023 – January 2024 | Mumbai, India</div>
+                <ul>
+                    <li>Designed and developed voice-controlled robot system using MATLAB-Simulink</li>
+                    <li>Implemented real-time speech signal processing via cloud server</li>
+                    <li>Integrated Bluetooth/Wi-Fi communication with Arduino/Raspberry-Pi platform</li>
+                    <li>Conducted comprehensive system testing and optimization</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Falcon Control System & Home Automation</h3>
+                <div class="position">Student Intern – Product Developer</div>
+                <div class="date-range">July 2022 – August 2022 | Mumbai, India</div>
+                <ul>
+                    <li>Mastered precision soldering and electronic component assembly</li>
+                    <li>Debugged and tested home automation products for reliability</li>
+                    <li>Contributed to end-user products currently deployed with multiple customers</li>
+                    <li>Gained hands-on experience with various electronic boards and circuits</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>Programming & Software</h3>
+                <div>
+                    <span class="skill-tag">MATLAB</span>
+                    <span class="skill-tag">Arduino IDE</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">LtSPICE</span>
+                    <span class="skill-tag">KiCad</span>
+                    <span class="skill-tag">Tinkercad</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>CAD & Design Tools</h3>
+                <div>
+                    <span class="skill-tag">AutoCAD</span>
+                    <span class="skill-tag">Adobe XD</span>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Canva</span>
+                    <span class="skill-tag">3D Design</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Engineering Domains</h3>
+                <div>
+                    <span class="skill-tag">Vehicle Dynamics</span>
+                    <span class="skill-tag">Signal Processing</span>
+                    <span class="skill-tag">Robotics</span>
+                    <span class="skill-tag">IoT Systems</span>
+                    <span class="skill-tag">Circuit Design</span>
+                    <span class="skill-tag">UAV Technology</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Operations & Management</h3>
+                <div>
+                    <span class="skill-tag">CRM Development</span>
+                    <span class="skill-tag">Workflow Automation</span>
+                    <span class="skill-tag">Project Management</span>
+                    <span class="skill-tag">Team Coordination</span>
+                    <span class="skill-tag">Process Optimization</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Languages</h3>
+                <div>
+                    <span class="skill-tag">English (C2)</span>
+                    <span class="skill-tag">Marathi (Native)</span>
+                    <span class="skill-tag">German (A1)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Bladeless UAV Technology</h3>
+                    <div class="date">June 2023 – Current</div>
+                </div>
+                <div class="project-content">
+                    <p>
+                        Design and implementation of bladeless drone technology using Dyson & Coanda Effect principles. 
+                        Optimizes power consumption while eliminating noise pollution and safety concerns.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">UAV Design</span>
+                        <span class="project-tag">Aerodynamics</span>
+                        <span class="project-tag">Innovation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Voice-Controlled Robot System</h3>
+                    <div class="date">March 2023 – January 2024</div>
+                </div>
+                <div class="project-content">
+                    <p>
+                        Real-time voice command processing using MATLAB-Simulink and cloud servers. 
+                        Integrated with Arduino/Raspberry-Pi for robotic control via Bluetooth/Wi-Fi.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">MATLAB</span>
+                        <span class="project-tag">Robotics</span>
+                        <span class="project-tag">IoT</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Cost-Effective LIDAR System</h3>
+                    <div class="date">2024</div>
+                </div>
+                <div class="project-content">
+                    <p>
+                        Design and evaluation of affordable LIDAR sensing for autonomous vehicles. 
+                        Demonstrates 3D mapping, object detection, and collision-warning capabilities.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">LIDAR</span>
+                        <span class="project-tag">Autonomous Vehicles</span>
+                        <span class="project-tag">Published</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Multipurpose GPS Tracker</h3>
+                    <div class="date">August 2023 – September 2023</div>
+                </div>
+                <div class="project-content">
+                    <p>
+                        Multi-functional tracking system with SOS button, location sharing via SMS, 
+                        and remote audio monitoring capabilities.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">GPS</span>
+                        <span class="project-tag">IoT</span>
+                        <span class="project-tag">Hardware</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>CNC Pen Plotter</h3>
+                    <div class="date">February 2022 – November 2022</div>
+                </div>
+                <div class="project-content">
+                    <p>
+                        Precision drawing machine using Arduino NANO with stepper motors. 
+                        Demonstrates control systems and mechanical design principles.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Arduino</span>
+                        <span class="project-tag">CNC</span>
+                        <span class="project-tag">Control Systems</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>RC Car Design</h3>
+                    <div class="date">June 2023 – August 2023</div>
+                </div>
+                <div class="project-content">
+                    <p>
+                        Radio-controlled vehicle using BTS7960 motor driver with custom chassis design. 
+                        Showcases motor control and circuit integration.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Embedded Systems</span>
+                        <span class="project-tag">Motor Control</span>
+                        <span class="project-tag">Robotics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section>
+        <h2>Publications & Achievements</h2>
+        <div class="publication-item">
+            <h3>Implementation and Analysis of a Cost-Effective LIDAR Sensor Based System for Smart Autonomous Vehicles</h3>
+            <div class="authors">Authors: Yash Surve, Vedant Bherde, Aaradhya Rane</div>
+            <div class="journal">Technische Sicherheit (Technical Security Journal), Volume 24, Issue 6 – June 2024</div>
+            <p>
+                Comprehensive study on affordable LIDAR solutions for autonomous navigation with 3D mapping and collision detection.
+            </p>
+            <a href="https://drive.google.com/file/d/1eKIWoDIKebz9uq-LQ2KxKQaqs75OxG5r/view?pli=1" target="_blank" class="read-more-btn">Read More →</a>
+        </div>
+
+        <div class="publication-item">
+            <h3>Additive Manufacturing: Revolutionizing Design, Printing, and Fabrication with 3D-Printed PCBs</h3>
+            <div class="authors">Authors: Yash Surve, Vedant Bherde, Prof. Swapnil Ashtekar</div>
+            <div class="journal">International Journal of Innovative Research in Technology (IJIRT), Volume 10, Issue 10, Pages 857-864</div>
+            <p>
+                In-depth analysis of 3D printing applications in PCB manufacturing, rapid prototyping, and electronics innovation.
+            </p>
+            <a href="https://ijirt.org/article?manuscript=162707" target="_blank" class="read-more-btn">Read More →</a>
+        </div>
+
+        <div class="publication-item">
+            <h3>Design and Fabrication of QFH Antenna and Installation of Low-Cost Ground Station</h3>
+            <div class="authors">Presenter: Vedant Bherde</div>
+            <div class="journal">45th World Conference on Applied Science, Engineering & Technology (45th WCASET-2023)</div>
+            <p>
+                Presented research on antenna design and ground station implementation at international conference in Goa, India.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>Let's Connect</h3>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/vedant-bherde" target="_blank">LinkedIn</a>
+                <a href="mailto:vedantbherde.germany@gmail.com">Email</a>
+                <a href="tel:+4915563886784">WhatsApp</a>
+            </div>
+            <p style="margin-top: 20px; color: #999;">
+                © 2025 Vedant Bherde. All rights reserved. | Based in Ingolstadt, Germany
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add active state to nav links
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '#333';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = '#208090';
+                    link.style.fontWeight = '700';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
